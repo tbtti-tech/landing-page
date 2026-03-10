@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivandrum Brethren Bible Training Institute</title>
+  <meta name="description" content="Trivandrum Brethren Bible Training Institute (TBBTI), Trivandrum, Kerala – an assembly-based Bible training ministry equipping believers through systematic study of God&#39;s Word. Official website under construction." />
+  <style>
+    :root {
+      --accent: #28a9e0;
+      --accent-dark: #1c7aa6;
+      --bg: #0b1722;
+      --text-main: #f5f7fa;
+      --text-muted: #a5b3c5;
+      --card-bg: rgba(10, 21, 34, 0.9);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #233447 0, #050b11 55%, #02050a 100%);
+      color: var(--text-main);
+      padding: 40px 40px 48px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(40, 169, 224, 0.24) 0, transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(84, 208, 255, 0.14) 0, transparent 50%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .card {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 40px;
+      padding: 36px 40px 30px;
+      backdrop-filter: blur(18px);
+    }
+
+    @media (max-width: 800px) {
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 20px 22px;
+      }
+      .right {
+        order: -1;
+        margin-bottom: 14px;
+      }
+      body {
+        padding: 20px 16px 28px;
+      }
+    }
+
+    .branding {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .chip {
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: radial-gradient(circle at top left, rgba(40, 169, 224, 0.25), transparent 60%);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.16);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 0.85em;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 34rem;
+    }
+
+    .meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .divider {
+      margin: 18px 0 14px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02), transparent);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(165, 179, 197, 0.9);
+    }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .info-main {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .info-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .notify {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .notify p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .email {
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .email:hover {
+      color: var(--accent-dark);
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .logo-wrap {
+      position: relative;
+      width: min(280px, 80vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(40, 169, 224, 0.45) 0, transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(40, 169, 224, 0.32) 0, transparent 55%),
+        radial-gradient(circle at center, #050b11 0, #02050a 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 24px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 10%;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .logo-img {
+      position: relative;
+      max-width: 88%;
+      border-radius: 999px;
+      display: block;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+    }
+
+    .ring {
+      position: absolute;
+      inset: -14%;
+      border-radius: 999px;
+      border: 1px dashed rgba(111, 207, 255, 0.4);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 12, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(40, 169, 224, 0.28);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: rgba(165, 179, 197, 0.9);
+      text-align: left;
+    }
+
+    footer span {
+      color: rgba(247, 248, 251, 0.9);
+    }
+
+    .sections {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .section {
+      padding: 12px 12px 11px;
+      border-radius: 12px;
+      background: radial-gradient(circle at top, rgba(40, 169, 224, 0.12) 0, rgba(6, 16, 27, 0.96) 55%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(165, 179, 197, 0.95);
+      margin-bottom: 6px;
+    }
+
+    .section-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-list li::before {
+      content: "•";
+      margin-right: 6px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 880px) {
+      .sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sections {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <main class="card" aria-labelledby="tbbti-title">
+    <section class="branding">
+      <div class="chip">
+        <span class="chip-dot"></span>
+        <span>Institute Page</span>
+      </div>
+
+      <h1 id="tbbti-title">
+        <span>Trivandrum Brethren</span>
+        Bible Training Institute
+      </h1>
+
+      <p class="subtitle">
+        Trivandrum Brethren Bible Training Institute is an ongoing ministry in the city of Thiruvananthapuram,
+        committed to equipping believers through the careful exposition of Scripture, sound doctrine, and practical
+        training for service in local assemblies.
+      </p>
+
+      <div class="meta">
+        <span><span class="meta-dot"></span> Regular Bible training programs in progress</span>
+        <span><span class="meta-dot"></span> <span class="highlight">New website experience coming soon</span></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <div class="info-block">
+          <span class="label">Location</span>
+          <span class="info-main">Trivandrum, Kerala, India</span>
+          <span class="info-sub">Serving local assemblies &amp; believers</span>
+        </div>
+      </div>
+
+      <!-- <div class="notify">
+        <p>
+          For details on current courses, timings and admissions, please contact the institute leadership directly at
+          <a class="email" href="mailto:info@tbbti.org">info@tbbti.org</a>
+          or through your local Brethren assembly in Trivandrum.
+      </div> -->
+
+      <div class="sections" aria-label="TBBTI focus areas">
+        <div class="section">
+          <p class="section-title">B.Th (Residential)</p>
+          <ul class="section-list">
+            <li>Three-year residential Bachelor of Theology programme</li>
+            <li>Medium of instruction: English; 120 credit hours</li>
+            <li>Goals: sound doctrine, hermeneutics, bold gospel witness and local assembly ministry</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <p class="section-title">B.Th (Online)</p>
+          <ul class="section-list">
+            <li>Three-year online Bachelor of Theology programme</li>
+            <li>Vision: equip Christian disciples for global evangelisation</li>
+            <li>Emphasis on Bible, doctrine, apologetics and ministry skills for students across regions</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <p class="section-title">Certificate of Biblical Studies (C.B.S)</p>
+          <ul class="section-list">
+            <li>Four-month intensive course in English medium</li>
+            <li>Curriculum includes Bible surveys, theology, mission, apologetics, homiletics and pastoral care</li>
+            <li>Aim: equip believers to study, defend and proclaim the truth and serve effectively in assemblies</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>
+        <span>TBBTI</span> &mdash; &ldquo;that the man of God may be complete, thoroughly equipped for every good work.&rdquo;
+      </footer>
+    </section>
+
+    <section class="right" aria-hidden="true">
+      <div class="logo-wrap">
+        <div class="ring"></div>
+        <img
+          src="./logo.jpg"
+          alt="Trivandrum Brethren Bible Training Institute logo"
+          class="logo-img"
+          loading="lazy"
+        />
+      </div>
+    </section>
+  </main>
+</body>
+</html>
