@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TBBTI | Trivandrum Brethren Bible Training Institute</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Poppins, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111827;
+      line-height: 1.6;
+      background: radial-gradient(circle at top, #e0edff 0, #f9fafc 55%, #eef1f7 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: #0b3356;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #4b5563;
+      font-size: 0.97rem;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background: #0c3c60;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 999px;
+      margin-top: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #0a3050;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.28);
+    }
+
+    /* NAVBAR */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo img {
+      width: 42px;
+      border-radius: 50%;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.34);
+    }
+
+    .nav-logo strong {
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #0b3356;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      font-size: 0.92rem;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #0c3c60;
+      transition: width 0.17s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: #f9fafb;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #111827;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #111827;
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      top: 5px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(12, 60, 96, 0.88), rgba(12, 60, 96, 0.88)),
+        url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.1vw, 2.6rem);
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+      color: #e5e7eb;
+    }
+
+    /* GRID / CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 22px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e5e7eb;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+    }
+
+    /* TABLE */
+    .table-wrapper {
+      margin-top: 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 420px;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #0c3c60;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* LIST */
+    ul {
+      padding-left: 20px;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    ul li + li {
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0c3c60;
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 40px;
+      font-size: 0.88rem;
+    }
+
+    /* MOBILE / TABLET */
+    @media (max-width: 900px) {
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 28px 18px;
+      }
+
+      .hero {
+        padding: 100px 18px 90px;
+      }
+
+      .hero p {
+        font-size: 0.94rem;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 58px;
+        right: 16px;
+        left: 16px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 14px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+        display: none;
+      }
+
+      .nav-links a {
+        padding: 4px 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo.jpg" alt="TBBTI logo" />
+        <strong>TBBTI</strong>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programme">Programme</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#faculty">Faculty</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="section-heading">Bachelor of Theology (B.Th.)</p>
+      <h1>Trivandrum Brethren Bible Training Institute</h1>
+      <p>
+        Equipping Christian disciples for Indian evangelisation through biblical teaching, theological training,
+        and ministry preparation.
+      </p>
+      <a class="btn" href="#programme">Explore Programme</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <p class="section-heading">About</p>
+      <h2>Our Vision</h2>
+      <p>Equip Christian disciples for Indian evangelisation.</p>
+
+      <h2>Our Mission</h2>
+      <p>
+        Empower Christian disciples with a deep understanding of Scripture and equip them with practical skills
+        to effectively teach and preach the Word of God.
+      </p>
+    </div>
+  </section>
+
+  <section id="programme">
+    <div class="container">
+      <p class="section-heading">Programme</p>
+      <h2>Bachelor of Theology (B.Th.)</h2>
+
+      <div class="grid" style="margin-top: 18px;">
+        <div class="card">
+          <h3>Duration</h3>
+          <p>Three-year residential programme.</p>
+        </div>
+
+        <div class="card">
+          <h3>Medium</h3>
+          <p>English</p>
+        </div>
+
+        <div class="card">
+          <h3>Credits</h3>
+          <p>120 credit hours including thesis and comprehensive exam.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 34px;">Course Goals</h3>
+      <ul>
+        <li>Study and understand the Word of God systematically.</li>
+        <li>Teach sound doctrine through proper hermeneutics.</li>
+        <li>Analyse heresies and teach biblical truth.</li>
+        <li>Communicate the gospel boldly.</li>
+        <li>Serve effectively in local assemblies.</li>
+      </ul>
+
+      <h3 style="margin-top: 26px;">Admission Requirements</h3>
+      <ul>
+        <li>Born again and baptised believer.</li>
+        <li>Recommendation from local Brethren assembly.</li>
+        <li>Higher Secondary education (12th pass).</li>
+        <li>Bible knowledge and English proficiency.</li>
+        <li>Pass in personal interview.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <div class="container">
+      <p class="section-heading">Curriculum</p>
+      <h2>Course Structure</h2>
+
+      <h3 style="margin-top: 16px;">First Year</h3>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <tr>
+              <th>First Semester</th>
+              <th>Second Semester</th>
+            </tr>
+            <tr>
+              <td>O.T Survey</td>
+              <td>Biblical Hermeneutics</td>
+            </tr>
+            <tr>
+              <td>N.T Survey</td>
+              <td>Christology</td>
+            </tr>
+            <tr>
+              <td>Bible Study Methods</td>
+              <td>Angelology</td>
+            </tr>
+            <tr>
+              <td>Introduction to Theology</td>
+              <td>Bible Manners and Customs</td>
+            </tr>
+            <tr>
+              <td>Bibliology</td>
+              <td>Major Religions in the World</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 34px;">Second Year</h3>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table>
+            <tr>
+              <th>First Semester</th>
+              <th>Second Semester</th>
+            </tr>
+            <tr>
+              <td>Pneumatology</td>
+              <td>Ecclesiology</td>
+            </tr>
+            <tr>
+              <td>Hamartiology &amp; Anthropology</td>
+              <td>Eschatology</td>
+            </tr>
+            <tr>
+              <td>Soteriology</td>
+              <td>Christian Counseling</td>
+            </tr>
+            <tr>
+              <td>Christian Communication</td>
+              <td>History of Israel</td>
+            </tr>
+            <tr>
+              <td>Homiletics</td>
+              <td>O.T Prophets</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faculty">
+    <div class="container">
+      <p class="section-heading">People</p>
+      <h2>Faculty Members</h2>
+
+      <div class="grid" style="margin-top: 18px;">
+        <div class="card">Dr. K. C. Johnson</div>
+        <div class="card">Dr. P. M. Mathukutty</div>
+        <div class="card">Dr. Sibi Viswanathan</div>
+        <div class="card">Dr. Varghese John</div>
+        <div class="card">Dr. Dani Ezekiel</div>
+        <div class="card">Mr. Nithin M. Manoj</div>
+        <div class="card">Mr. Saji A. John</div>
+        <div class="card">Mr. Jaison Sam</div>
+        <div class="card">Mr. G. Dharmaraj</div>
+        <div class="card">Mr. Prince P. John</div>
+        <div class="card">Mr. Biju O</div>
+        <div class="card">Mr. Samji George</div>
+      </div>
+
+      <h2 style="margin-top: 46px;">Trustees</h2>
+      <div class="grid" style="margin-top: 16px;">
+        <div class="card">Bro. Shiji S – President</div>
+        <div class="card">Bro. Robert Mathew – Secretary</div>
+        <div class="card">Bro. Susheel P Abraham – Treasurer</div>
+        <div class="card">Bro. Abey Parayil Abraham – Administrator</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Trivandrum Brethren Bible Training Institute</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (navToggle && navLinks) {
+      navToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+    }
+  </script>
+</body>
+</html>
